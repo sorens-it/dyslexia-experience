@@ -29,3 +29,7 @@ OpenDyslexic (Abbie Gonzalez), Lexend, and Atkinson Hyperlegible (Braille Instit
 ## Logo
 
 The logo is one letter shape that flips through b → d → q → p. Those four letters are the same shape turned different ways, which is part of why they're so easy to mix up. `logo-animated.svg` is the moving version, `logo.svg` is the still version (also used as the browser tab icon), and `logo-512.png` is for places that need a picture file, like GitHub's social preview.
+
+## Contact
+
+Made by **Soren Petersen**. For ideas, corrections or changes, email [Sorens.it@gmail.com](mailto:Sorens.it@gmail.com).
