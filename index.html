@@ -844,14 +844,25 @@ body.holding .calm{opacity:1;transform:translate(-50%,0)}
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, () => setHold(false)));
   holdBtn.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('keydown', e => {
-    if (e.code !== 'Space' || e.repeat) return;
+    if (e.code !== 'Space') return;
     const t = e.target;
-    if (t.closest && t.closest('input,textarea,select,label')) return;
-    if (t.tagName === 'BUTTON' && t !== holdBtn) return;
+    // let people type spaces in the text box
+    if (t.closest && t.closest('textarea, select, input:not([type=checkbox]):not([type=range])')) return;
+    // keyboard users can still press a focused button or checkbox with space
+    if ((t.tagName === 'BUTTON' && t !== holdBtn) || t.type === 'checkbox') return;
+    // block every press, including the repeats sent while the key is held, so the page never scrolls
     e.preventDefault();
-    setHold(true);
+    if (!e.repeat) setHold(true);
   });
-  document.addEventListener('keyup', e => { if (e.code === 'Space') setHold(false); });
+  document.addEventListener('keyup', e => {
+    if (e.code === 'Space' && state.hold) { e.preventDefault(); setHold(false); }
+  });
+  // After a mouse or touch click on a control, let go of focus so the space bar goes back to "hold"
+  document.addEventListener('pointerup', e => {
+    const c = e.target.closest && e.target.closest('button, label, input[type=checkbox], input[type=range]');
+    if (!c || c === holdBtn) return;
+    setTimeout(() => { const a = document.activeElement; if (a && a !== document.body && a.tagName !== 'TEXTAREA') a.blur(); }, 0);
+  });
   window.addEventListener('blur', () => setHold(false));
 
   // ---------- timer ----------
