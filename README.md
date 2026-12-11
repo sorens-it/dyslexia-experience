@@ -1,3 +1,5 @@
+<p align="center"><img src="logo-animated.svg" width="120" alt="A letter b flipping into d, q and p"></p>
+
 # What It Feels Like Reading With Dyslexia
 
 An interactive page that lets people feel what reading can be like with dyslexia. It shows an ordinary note from school that keeps scrambling while you read it, based on the types of dyslexia you choose.
@@ -23,3 +25,7 @@ This page is for empathy and conversation. It isn't a test or a diagnosis. Most 
 ## Fonts
 
 OpenDyslexic (Abbie Gonzalez), Lexend, and Atkinson Hyperlegible (Braille Institute) are embedded under the SIL Open Font License 1.1. See [`fonts-licenses/`](fonts-licenses/).
+
+## Logo
+
+The logo is one letter shape that flips through b → d → q → p. Those four letters are the same shape turned different ways, which is part of why they're so easy to mix up. `logo-animated.svg` is the moving version, `logo.svg` is the still version (also used as the browser tab icon), and `logo-512.png` is for places that need a picture file, like GitHub's social preview.
